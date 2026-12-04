@@ -1,0 +1,21 @@
+# Checks for the static docs site. GitHub Pages serves main as-is with no build
+# step, so this only catches what would break a published page: local links or
+# anchors that don't resolve, and JavaScript that doesn't parse. Uses the Python
+# and Node already on the runner, so there are no dependencies to install.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check local links and anchors
+        run: python3 scripts/check-links.py
+      - name: Check JavaScript syntax
+        run: node --check nav.js
