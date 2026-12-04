@@ -32,6 +32,8 @@ hub is for documentation, not a general tracker.
   and a review).
 - No build step: edit the `.html`/`.css` files directly and check them in a browser before
   opening a PR.
+- CI fails a PR if a local link or `#anchor` doesn't resolve, or if `nav.js` doesn't parse. Run
+  the same checks locally with `python3 scripts/check-links.py && node --check nav.js`.
 - This repo doesn't keep its own `ROADMAP.md`; it's tracked as row `W-10` in
   `Kinlock-Org/.github`'s `docs/ROADMAP.md`. Note in your PR whether it affects that row.
 
